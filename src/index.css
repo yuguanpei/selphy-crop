@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: #f4f5f7;
+  color: #1e293b;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background: #0b0d12;
+  color: #e6e8ee;
+}
+
+/* react-easy-crop 容器在弹窗内需要相对定位高度 */
+.reactEasyCrop_Container {
+  border-radius: 0.5rem;
+}
+
+/* ============ 打印专用样式 ============ */
+/* 打印时只显示 #print-root 内的目标照片，其余 UI 全部隐藏 */
+@media screen {
+  #print-root {
+    display: none;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  #root {
+    display: none !important;
+  }
+  #print-root {
+    display: block;
+  }
+  #print-root img {
+    display: block;
+    width: var(--print-width);
+    height: var(--print-height);
+    /* 裁剪图比例已与物理尺寸一致，铺满页面避免留白 */
+    object-fit: fill;
+    page-break-after: always;
+  }
+}
